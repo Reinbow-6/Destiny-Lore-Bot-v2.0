@@ -14,7 +14,7 @@ import os
 from config import BotConfig
 from modules.retrieval import LoreRetrieval
 from commands.lore_commands import LoreCommands
-from destiny_lore_bot_v2.utils.utility_commands import UtilityCommands
+from utils.utility_commands import UtilityCommands
 
 class DestinyLoreBot:
     """
