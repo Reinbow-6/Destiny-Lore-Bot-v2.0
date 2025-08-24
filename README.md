@@ -1,145 +1,185 @@
-# Destiny Lore Bot v2.0 - Estructura del Proyecto
+# 🎭 Destiny Lore Bot v2.0
 
-## 📁 Organización de Archivos
+> *Cronista de la Torre - Guardián de las historias que han forjado nuestro universo*
 
+Un bot de Discord especializado en el lore de Destiny, con personalidad inspirada en **The Speaker**, diseñado para compartir conocimientos ancestrales del universo de Destiny de manera inteligente y contextualizada.
+
+## 🌟 Características Principales
+
+- 🔍 **Búsqueda Inteligente**: Sistema avanzado de relevancia para encontrar información precisa
+- 🎭 **Personalidad Inmersiva**: Cronista histórico inspirado en The Speaker
+- 🧩 **Arquitectura Modular**: Código organizado y fácil de expandir
+- 📚 **Base de Conocimientos**: Datos curados de eventos, NPCs y libros de lore
+- ⚡ **Respuestas Rápidas**: Sistema optimizado para consultas instantáneas
+
+## 🎮 Comandos Disponibles
+
+### 📜 Comandos de Lore
 ```
-destiny-lore-bot/
-├── main.py                    # 🚀 Punto de entrada principal
-├── config.py                  # ⚙️ Configuración centralizada
-├── requirements.txt           # 📋 Dependencias de Python
-├── README.md                  # 📖 Documentación del proyecto
-├── .env.example              # 🔐 Plantilla de variables de entorno
-├── .gitignore                # 🚫 Archivos a ignorar en Git
-│
-├── data/                     # 📚 Archivos de datos
-│   ├── events.jsonl          # 📜 Tu archivo actual de eventos
-│   ├── npcs.jsonl            # 👥 NPCs (futuro)
-│   └── books.jsonl           # 📖 Libros de lore (futuro)
-│
-├── modules/                  # 🧩 Módulos del sistema
-│   ├── __init__.py
-│   ├── retrieval.py          # 🔍 Sistema de búsqueda
-│   ├── dialogue.py           # 🗣️ Sistema de diálogo IA (futuro)
-│   └── bungie_client.py      # 🌐 Cliente API Bungie (futuro)
-│
-├── commands/                 # 🎮 Comandos del bot
-│   ├── __init__.py
-│   ├── lore_commands.py      # 📜 Comandos de lore
-│   └── utility_commands.py   # 🛠️ Comandos utilitarios
-│
-├── utils/                    # 🔧 Utilidades
-│   ├── __init__.py
-│   ├── embed_helper.py       # 💎 Helpers para embeds (futuro)
-│   └── text_processing.py    # 📝 Procesamiento de texto (futuro)
-│
-└── tests/                    # 🧪 Tests (futuro)
-    ├── __init__.py
-    ├── test_retrieval.py
-    └── test_commands.py
+!lore-event [evento]     # Consultar eventos específicos
+!lore-npc [npc]          # Consultar NPCs (próximamente)
+!lore-book [libro]       # Consultar libros de lore (próximamente)
+!curiosidad              # Descubrir misterios aleatorios
 ```
 
-## 🚀 Configuración Inicial
+### 🛠️ Comandos Utilitarios
+```
+!info                    # Información del bot y ayuda
+!eventos [límite]        # Lista de eventos disponibles
+!stats                   # Estadísticas del sistema
+!version                 # Información de versión
+```
 
-### 1. Variables de Entorno (.env)
+### 💡 Ejemplos de Uso
+```
+!lore-event Unveiling    # Historia del Unveiling
+!lore-event Collapse     # Información sobre el Colapso
+!curiosidad              # Misterio cósmico aleatorio
+!eventos 15              # Ver 15 eventos de la base de datos
+```
+
+## 🚀 Instalación y Configuración
+
+### Requisitos Previos
+- Python 3.8 o superior
+- Token de bot de Discord
+- Git (para clonar el repositorio)
+
+### Instalación
 ```bash
-# Discord
-DISCORD_TOKEN=tu_token_de_discord_aqui
+# Clonar el repositorio
+git clone https://github.com/tu-usuario/destiny-lore-bot.git
+cd destiny-lore-bot
 
-# APIs (futuro uso)
-HUGGINGFACE_API_KEY=tu_key_de_hf_aqui
-BUNGIE_API_KEY=tu_key_de_bungie_aqui
-```
-
-### 2. Instalación
-```bash
 # Instalar dependencias
 pip install -r requirements.txt
 
-# Ejecutar el bot
+# Configurar variables de entorno
+cp .env.example .env
+# Edita .env y añade tu DISCORD_TOKEN
+```
+
+### Configuración
+1. **Crear un bot en Discord:**
+   - Ve a [Discord Developer Portal](https://discord.com/developers/applications)
+   - Crea una nueva aplicación
+   - Ve a la sección "Bot" y crea un bot
+   - Copia el token y añádelo al archivo `.env`
+
+2. **Configurar permisos del bot:**
+   - Send Messages
+   - Use Slash Commands
+   - Embed Links
+   - Read Message History
+   - Add Reactions
+
+3. **Ejecutar el bot:**
+```bash
 python main.py
 ```
 
-## 📋 Comandos Implementados
+## 📁 Estructura del Proyecto
 
-### ✅ Funcionales Ahora
-- `!lore-event [evento]` - Consultar eventos específicos
-- `!curiosidad` - Misterio aleatorio del lore
-- `!info` - Información del bot y comandos
-- `!eventos [límite]` - Lista de eventos disponibles
-- `!stats` - Estadísticas del sistema
-- `!version` - Información de versión
+```
+destiny-lore-bot/
+├── main.py                    # Punto de entrada principal
+├── config.py                  # Configuración centralizada
+├── requirements.txt           # Dependencias
+├── data/                      # Archivos de datos
+│   ├── events.jsonl          # Base de datos de eventos
+│   ├── npcs.jsonl            # Base de datos de NPCs (futuro)
+│   └── books.jsonl           # Base de datos de libros (futuro)
+├── modules/                   # Módulos del sistema
+│   ├── retrieval.py          # Sistema de búsqueda
+│   ├── dialogue.py           # Sistema de diálogo IA (futuro)
+│   └── bungie_client.py      # Cliente API Bungie (futuro)
+├── commands/                  # Comandos del bot
+│   ├── lore_commands.py      # Comandos de lore
+│   └── utility_commands.py   # Comandos utilitarios
+└── utils/                     # Utilidades (futuro)
+```
 
-### 🚧 En Desarrollo
-- `!lore-npc [npc]` - Consultar NPCs (requiere npcs.jsonl)
-- `!lore-book [libro]` - Consultar libros (requiere books.jsonl)
-- `!dialogar [prompt]` - Conversación con IA (próxima versión)
+## 🎯 Roadmap
 
-## 🎯 Características Principales
+### ✅ Versión 2.0 (Actual)
+- [x] Sistema modular de comandos
+- [x] Búsqueda inteligente de eventos
+- [x] Personalidad de cronista histórico
+- [x] Comandos utilitarios básicos
 
-### 🔍 Sistema de Búsqueda Inteligente
-- Búsqueda por relevancia con puntajes
-- Coincidencias exactas y aproximadas
-- Búsqueda en títulos, aliases, descripciones y tags
-- Bonus por palabras clave de Destiny
+### 🚧 Versión 2.1 (Próxima)
+- [ ] Comando `!dialogar` con IA conversacional
+- [ ] Soporte para NPCs y libros de lore
+- [ ] Búsqueda semántica avanzada
+- [ ] Sistema de favoritos por usuario
 
-### 🎭 Personalidad del Cronista
-- Inspirado en The Speaker
-- Tono solemne y sabio
-- Respuestas contextualizadas
-- Citas y reflexiones históricas
+### 🔮 Versión 3.0 (Futuro)
+- [ ] Integración con API de Bungie
+- [ ] Búsqueda vectorial con embeddings
+- [ ] Persistencia de conversaciones
+- [ ] Dashboard web de administración
 
-### 🏗️ Arquitectura Modular
-- Separación clara de responsabilidades
-- Fácil expansión y mantenimiento
+## 🛠️ Desarrollo
+
+### Estructura de Datos
+Los datos se almacenan en formato JSONL para facilidad de mantenimiento:
+
+```json
+{
+  "id": "event_0001",
+  "type": "event", 
+  "title": "Unveiling",
+  "aliases": ["The Unveiling"],
+  "short": "Resumen corto del evento",
+  "description": "Descripción completa...",
+  "tags": ["darkness", "unveiling", "gardener"],
+  "source": "Ishtar Collective",
+  "language": "en"
+}
+```
+
+### Contribuir
+1. Fork el repositorio
+2. Crea una rama para tu feature (`git checkout -b feature/nueva-funcionalidad`)
+3. Commit tus cambios (`git commit -m 'Añadir nueva funcionalidad'`)
+4. Push a la rama (`git push origin feature/nueva-funcionalidad`)
+5. Abre un Pull Request
+
+## 📝 Changelog
+
+### v2.0.0 - Reestructuración Completa
+- Nueva arquitectura modular
+- Sistema de búsqueda por relevancia
+- Personalidad de cronista mejorada
+- Comandos organizados en cogs
 - Configuración centralizada
-- Manejo robusto de errores
 
-## 🛠️ Próximos Pasos (Roadmap)
+### v1.0.0 - Versión Inicial
+- Comandos básicos de lore
+- Integración con Hugging Face
+- Traducción automática
+- Deploy en Railway
 
-### Fase 1: Completar Fundamentos
-1. ✅ Crear estructura modular
-2. ✅ Implementar comandos básicos
-3. ⏳ Crear archivos npcs.jsonl y books.jsonl
-4. ⏳ Implementar comandos de NPC y libros
+## 🤝 Contribuciones
 
-### Fase 2: IA Conversacional
-1. ⏳ Módulo dialogue.py
-2. ⏳ Comando !dialogar
-3. ⏳ Integración con LLM
-4. ⏳ Memoria de conversaciones
+Las contribuciones son bienvenidas. Especialmente útiles:
+- Nuevos datos de lore en formato JSONL
+- Mejoras en el sistema de búsqueda
+- Nuevos comandos y funcionalidades
+- Correcciones de bugs y optimizaciones
 
-### Fase 3: Funcionalidades Avanzadas
-1. ⏳ Búsqueda semántica con embeddings
-2. ⏳ Cliente de API de Bungie
-3. ⏳ Cache inteligente
-4. ⏳ Sistema de reacciones
+## 📄 Licencia
 
-### Fase 4: Pulimiento
-1. ⏳ Tests automatizados
-2. ⏳ Logging avanzado
-3. ⏳ Documentación completa
-4. ⏳ Optimización de rendimiento
+Este proyecto está bajo la Licencia MIT. Ver `LICENSE` para más detalles.
 
-## 💡 Beneficios de Esta Estructura
+## 🙏 Agradecimientos
 
-### Para el Aprendizaje
-- **Modularidad:** Cada archivo tiene una responsabilidad clara
-- **Progresión:** Funcionalidades básicas primero, luego avanzadas
-- **Comentarios:** Código documentado para entender cada parte
-- **Escalabilidad:** Fácil añadir nuevas funcionalidades
+- **Bungie** por crear el universo de Destiny
+- **Ishtar Collective** por su increíble trabajo documentando el lore
+- **Comunidad de Destiny** por mantener viva la pasión por la historia
 
-### Para el Mantenimiento
-- **Separación de Concerns:** Lógica separada por módulos
-- **Configuración Centralizada:** Todo en config.py
-- **Manejo de Errores:** Sistema robusto de error handling
-- **Testing Ready:** Estructura preparada para pruebas
+---
 
-## 🎮 Uso Actual
+*"En la oscuridad, la Luz encuentra su camino."* - The Speaker
 
-Con tu events.jsonl actual, el bot ya puede:
-- Buscar eventos por nombre (ej: `!lore-event Unveiling`)
-- Mostrar curiosidades aleatorias (`!curiosidad`)
-- Listar eventos disponibles (`!eventos`)
-- Mostrar estadísticas del sistema (`!stats`)
-
-¡Tu bot está listo para funcionar con esta nueva arquitectura!
+**¿Encontraste un bug o tienes una sugerencia?** [Abre un issue](https://github.com/tu-usuario/destiny-lore-bot/issues)
